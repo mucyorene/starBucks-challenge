@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:star_bucks/utils/onboarding_features.dart';
@@ -15,9 +13,6 @@ class OnBoardingScreen extends ConsumerStatefulWidget {
 class _OnBoardingScreenState extends ConsumerState<OnBoardingScreen> {
   var activePageProvider = StateProvider<int>((ref) => 0);
   PageController pageController = PageController();
-
-  int _currentPage = 0;
-  final int _numPages = 2;
 
   @override
   void initState() {
@@ -71,6 +66,7 @@ class _OnBoardingScreenState extends ConsumerState<OnBoardingScreen> {
               Expanded(
                   flex: 5,
                   child: PageView.builder(
+                    scrollDirection: Axis.horizontal,
                     onPageChanged: (i) {
                       ref.read(activePageProvider.notifier).state = i;
                     },
@@ -91,101 +87,120 @@ class _OnBoardingScreenState extends ConsumerState<OnBoardingScreen> {
                     itemCount: features.length,
                   )),
               Expanded(
-                  flex: 3,
-                  child: PageView.builder(
-                    onPageChanged: (i) {
-                      ref.read(activePageProvider.notifier).state = i;
-                    },
-                    itemBuilder: (context, i) {
-                      return SingleChildScrollView(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              margin: EdgeInsets.symmetric(horizontal: 20),
-                              decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(20)),
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Padding(
+                flex: 3,
+                child: PageView.builder(
+                  onPageChanged: (i) {
+                    ref.read(activePageProvider.notifier).state = i;
+                  },
+                  itemBuilder: (context, i) {
+                    return SingleChildScrollView(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            margin: EdgeInsets.symmetric(horizontal: 20),
+                            decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(20)),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      vertical: 15, horizontal: 18),
+                                  child: Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: RichText(
+                                      textAlign: TextAlign.center,
+                                      text: TextSpan(
+                                        children: [
+                                          TextSpan(
+                                            text:
+                                                "${features[activePage]["title"]}",
+                                            style: const TextStyle(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.black,
+                                            ),
+                                          ),
+                                          TextSpan(
+                                            text:
+                                                "${features[activePage]["title2"]}",
+                                            style: const TextStyle(
+                                              fontSize: 20,
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.black,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: 300,
+                                  child: Padding(
                                     padding: const EdgeInsets.symmetric(
-                                        vertical: 10, horizontal: 15),
-                                    child: Align(
-                                      alignment: Alignment.centerLeft,
-                                      child: Text(
-                                        "${features[activePage]["title"]}",
-                                        textAlign: TextAlign.center,
-                                        style: const TextStyle(
-                                            fontSize: 24,
-                                            fontWeight: FontWeight.bold),
-                                      ),
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    width: 300,
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical: 10),
-                                      child: Text(
-                                        "${features[activePage]["subTitle"]}",
-                                        textAlign: TextAlign.center,
-                                        style: const TextStyle(
-                                            fontSize: 24,
-                                            fontWeight: FontWeight.bold),
-                                      ),
-                                    ),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(
-                                        left: 20, right: 20),
+                                        vertical: 10),
                                     child: Text(
-                                      "${features[activePage]["description"]}",
-                                      textAlign: TextAlign.justify,
+                                      "${features[activePage]["subTitle"]}",
+                                      textAlign: TextAlign.center,
                                       style: const TextStyle(
-                                          fontSize: 16, color: Colors.grey),
+                                          fontSize: 24,
+                                          fontWeight: FontWeight.bold),
                                     ),
                                   ),
-                                  SizedBox(
-                                    height: 20,
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: 20, right: 20),
+                                  child: Text(
+                                    "${features[activePage]["description"]}",
+                                    textAlign: TextAlign.justify,
+                                    style: const TextStyle(
+                                        fontSize: 16, color: Colors.grey),
                                   ),
-                                  SizedBox(
-                                    height: 40,
-                                    child: ElevatedButton(
-                                      onPressed: () {},
-                                      style: ElevatedButton.styleFrom(
-                                          backgroundColor:
-                                              Theme.of(context).primaryColor,
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 120),
-                                          shape: RoundedRectangleBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(50))),
-                                      child: const Text(
-                                        "Get it",
-                                        style: TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: 15),
-                                      ),
+                                ),
+                                SizedBox(
+                                  height: 20,
+                                ),
+                                SizedBox(
+                                  height: 40,
+                                  child: ElevatedButton(
+                                    onPressed: () {},
+                                    style: ElevatedButton.styleFrom(
+                                        backgroundColor:
+                                            Theme.of(context).primaryColor,
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 120),
+                                        shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(50))),
+                                    child: const Text(
+                                      "Get it",
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 15),
                                     ),
                                   ),
-                                  const SizedBox(
-                                    height: 20,
-                                  ),
-                                ],
-                              ),
+                                ),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                              ],
                             ),
-                            SizedBox(
-                              height: 20,
-                            )
-                          ],
-                        ),
-                      );
-                    },
-                    controller: pageController,
-                    itemCount: features.length,
-                  )),
+                          ),
+                          SizedBox(
+                            height: 20,
+                          )
+                        ],
+                      ),
+                    );
+                  },
+                  controller: pageController,
+                  itemCount: features.length,
+                ),
+              ),
             ],
           ),
         ],
