@@ -102,7 +102,7 @@ class _OnBoardingScreenState extends ConsumerState<OnBoardingScreen> {
                                     style: const TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
-                                      color: Colors.black,
+                                      color: Color(0xFF323643),
                                     ),
                                   ),
                                   TextSpan(
@@ -110,7 +110,7 @@ class _OnBoardingScreenState extends ConsumerState<OnBoardingScreen> {
                                     style: const TextStyle(
                                       fontSize: 20,
                                       fontWeight: FontWeight.bold,
-                                      color: Colors.black,
+                                      color: Color(0xFF323643),
                                     ),
                                   ),
                                 ],
@@ -149,7 +149,7 @@ class _OnBoardingScreenState extends ConsumerState<OnBoardingScreen> {
                           child: ElevatedButton(
                             onPressed: () {},
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Theme.of(context).primaryColor,
+                              backgroundColor: Color(0xFF323643),
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 120),
                               shape: RoundedRectangleBorder(
