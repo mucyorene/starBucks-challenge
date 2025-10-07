@@ -23,7 +23,6 @@ class OnboardingFeatures extends StatelessWidget {
         children: [
           Image.asset(
             icon,
-            fit: BoxFit.cover,
             height: MediaQuery.of(context).size.height * 0.5,
           ),
         ],
